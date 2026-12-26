@@ -1,24 +1,26 @@
-/*!
- * is-not-odd <https://github.com/Scdales/is-not-odd>
- *
- * Copyright (c) 2015-2017, Sean Daley.
- * Released under the MIT License.
- */
-
 'use strict';
 
-const isNumber = require('is-number');
+function toFiniteNumber(value) {
+  if (typeof value === 'number') {
+    return Number.isFinite(value) ? value : NaN;
+  }
+  if (typeof value === 'string' && value.trim() !== '') {
+    const parsed = Number(value);
+    return Number.isFinite(parsed) ? parsed : NaN;
+  }
+  return NaN;
+}
 
-module.exports = function isNotOdd(value) {
-  const n = Math.abs(value);
-  if (!isNumber(n)) {
+module.exports = function isNotEven(value) {
+  const num = toFiniteNumber(value);
+  if (Number.isNaN(num)) {
     throw new TypeError('expected a number');
   }
-  if (!Number.isInteger(n)) {
+  if (!Number.isInteger(num)) {
     throw new Error('expected an integer');
   }
-  if (!Number.isSafeInteger(n)) {
+  if (!Number.isSafeInteger(num)) {
     throw new Error('value exceeds maximum safe integer');
   }
-  return (n % 2) === 0;
+  return (Math.abs(num) % 2) === 1;
 };

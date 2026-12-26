@@ -1,10 +1,13 @@
 {
   "name": "is-not-even",
-  "version": "1.0.2",
+  "version": "2.0.0",
   "description": "Checks for a non even number",
   "main": "index.js",
+  "files": [
+    "index.js"
+  ],
   "scripts": {
-    "test": "mocha"
+    "test": "node --test"
   },
   "repository": {
     "type": "git",
@@ -14,7 +17,7 @@
   "contributors": [
     "Sean (https://github.com/scdales)"
   ],
-  "license": "ISC",
+  "license": "MIT",
   "bugs": {
     "url": "https://github.com/Scdales/is-not-even/issues"
   },
@@ -22,13 +25,6 @@
     "node": ">=4"
   },
   "homepage": "https://github.com/Scdales/is-not-even#readme",
-  "dependencies": {
-    "is-number": "^7.0.0"
-  },
-  "devDependencies": {
-    "gulp-format-md": "^2.0.0",
-    "mocha": "^8.1.1"
-  },
   "keywords": [
     "array",
     "count",
@@ -40,25 +36,5 @@
     "numeric",
     "odd",
     "string"
-  ],
-  "verb": {
-    "toc": false,
-    "layout": "default",
-    "tasks": [
-      "readme"
-    ],
-    "plugins": [
-      "gulp-format-md"
-    ],
-    "related": {
-      "list": [
-        "exponential-moving-average",
-        "is-not-odd",
-        "sma"
-      ]
-    },
-    "lint": {
-      "reflinks": true
-    }
-  }
+  ]
 }
